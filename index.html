@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>고객님께 전하는 새해 인사 · 다산센터 송찬석</title>
+  <meta name="description" content="올 한 해도 믿고 맡겨 주셔서 감사합니다. 2027년 새해에도 건강과 웃음이 가득하시길 바랍니다.">
+  <link rel="canonical" href="https://song0364.github.io/new-year-2027/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="다산센터 새해 인사">
+  <meta property="og:url" content="https://song0364.github.io/new-year-2027/">
+  <meta property="og:title" content="고객님께 전하는 새해 인사">
+  <meta property="og:description" content="올 한 해도 믿고 맡겨 주셔서 감사합니다. 2027년 새해에도 건강과 웃음이 가득하시길 바랍니다. - 다산센터 센터장 송찬석">
+  <meta property="og:image" content="https://song0364.github.io/new-year-2027/og-sunrise.jpg">
+  <meta property="og:image:secure_url" content="https://song0364.github.io/new-year-2027/og-sunrise.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="고요한 산과 강 위로 떠오르는 2027년 새해의 황금빛 해돋이">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="고객님께 전하는 새해 인사">
+  <meta name="twitter:description" content="올 한 해도 믿고 맡겨 주셔서 감사합니다. 2027년 새해에도 건강과 웃음이 가득하시길 바랍니다.">
+  <meta name="twitter:image" content="https://song0364.github.io/new-year-2027/og-sunrise.jpg">
+  <meta name="twitter:image:alt" content="고요한 산과 강 위로 떠오르는 2027년 새해의 황금빛 해돋이">
+  <style>
+    /*
+     * 3 possible forms:
+     * 1. A deep midnight-navy New Year's dawn letter sealed with champagne gold foil and a sunrise photo over calm water
+     * 2. A crisp vermilion traditional hanji lucky pouch (복주머니) card with stitched silk cords
+     * 3. A warm wooden window frame looking out onto golden morning mist
+     * Chosen: #1 — deep midnight-navy twilight (#0e1d31 -> #162c49) blending into warm sunrise gold (#e8c47a)
+     * and hanji cream (#fcf8f0) when opened, honoring "다산센터 센터장 송찬석" and the serene river dawn.
+     */
+
+    :root {
+      --bg-top: #0b1829;
+      --bg-mid: #132842;
+      --bg-bottom: #0d1d33;
+      --card-dark: rgba(15, 31, 52, 0.9);
+      --gold: #e8c47a;
+      --gold-deep: #c79a44;
+      --gold-soft: rgba(232, 196, 122, 0.28);
+      --gold-line: rgba(232, 196, 122, 0.35);
+      --cream: #fcf8f0;
+      --cream-soft: #f5eedf;
+      --ink-dark: #1d2838;
+      --ink-body: #344052;
+      --ink-muted: #6c737f;
+      --accent-crimson: #8a242b;
+      --text-light: #f6efe2;
+      --text-light-sub: #d7ccb8;
+      --shadow-deep: 0 28px 65px rgba(4, 10, 20, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 18%, #1c3a5c 0%, var(--bg-mid) 42%, var(--bg-top) 100%);
+      color: var(--text-light);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    /* Ambient floating gold stardust */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Gentle top dawn halo */
+    .ambient-glow {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, 140vw);
+      height: 420px;
+      background: radial-gradient(ellipse at center, rgba(232, 196, 122, 0.16) 0%, rgba(232, 196, 122, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main.stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Cover View */
+    .cover-card {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(19, 39, 64, 0.94) 0%, rgba(12, 25, 42, 0.97) 100%);
+      border: 1px solid var(--gold-line);
+      border-radius: 26px;
+      padding: 24px 20px 26px;
+      box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(255, 244, 214, 0.12);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cover-card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 20px;
+      border: 1px solid rgba(232, 196, 122, 0.12);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      margin: 2px 0 16px;
+      text-transform: uppercase;
+    }
+
+    .hero-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(4, 10, 20, 0.42);
+      border: 1px solid rgba(232, 196, 122, 0.22);
+      background: #14263b;
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      display: block;
+    }
+
+    .hero-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 24, 41, 0) 58%, rgba(12, 25, 42, 0.35) 100%);
+      pointer-events: none;
+    }
+
+    .cover-title {
+      font-family: "Hahmlet", "Apple Myungjo", Georgia, serif;
+      font-size: clamp(23px, 6.2vw, 27px);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      color: #fff8ea;
+      margin: 22px 0 10px;
+      word-break: keep-all;
+    }
+
+    .cover-sub {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--text-light-sub);
+      margin: 0 auto 22px;
+      max-width: 300px;
+      word-break: keep-all;
+    }
+
+    /* Interactive seal / envelope button */
+    .open-trigger {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 auto;
+      padding: 6px 12px 4px;
+      min-height: 44px;
+      transition: transform 0.2s ease;
+    }
+
+    .open-trigger:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+      border-radius: 18px;
+    }
+
+    .open-trigger:hover .envelope-wrap {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .open-trigger:active .envelope-wrap {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .envelope-wrap {
+      width: 112px;
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: gentleFloat 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.38));
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 28px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f3d796 0%, #d8ac57 100%);
+      color: #182334;
+      font-family: "Pretendard", sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 22px rgba(216, 172, 87, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .open-trigger:hover .open-pill {
+      filter: brightness(1.05);
+    }
+
+    .open-trigger:active .open-pill {
+      transform: scale(0.97);
+    }
+
+    .tap-hint {
+      margin-top: 10px;
+      font-size: 13px;
+      color: rgba(232, 196, 122, 0.85);
+      letter-spacing: -0.01em;
+    }
+
+    .cover-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 196, 122, 0.32), transparent);
+      margin: 22px 6px 16px;
+    }
+
+    .cover-sender {
+      font-family: "Hahmlet", serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #fff6e6;
+      letter-spacing: 0.01em;
+    }
+
+    /* Opened Letter View */
+    .letter-view {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(22px) scale(0.97);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-view.is-visible {
+      display: flex;
+    }
+
+    .letter-view.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-card {
+      width: 100%;
+      background: var(--cream);
+      color: var(--ink-dark);
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(232, 196, 122, 0.55);
+      box-shadow: var(--shadow-deep);
+      position: relative;
+    }
+
+    .letter-hero {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      overflow: hidden;
+      background: #1a2d44;
+    }
+
+    .letter-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+    }
+
+    /* Seamless sunrise-to-cream fade */
+    .letter-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(252, 248, 240, 0) 42%,
+        rgba(252, 248, 240, 0.45) 72%,
+        var(--cream) 100%
+      );
+      pointer-events: none;
+    }
+
+    .letter-body {
+      padding: 6px 26px 34px;
+      text-align: center;
+      position: relative;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 2px auto 18px;
+      width: 108px;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af66);
+    }
+
+    .ornament::after {
+      background: linear-gradient(90deg, #d4af66, transparent);
+    }
+
+    .ornament-diamond {
+      width: 6px;
+      height: 6px;
+      background: #c79a44;
+      transform: rotate(45deg);
+      flex: 0 0 auto;
+    }
+
+    .letter-title {
+      font-family: "Hahmlet", "Apple Myungjo", Georgia, serif;
+      font-size: clamp(22px, 5.8vw, 25.5px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--accent-crimson);
+      letter-spacing: -0.02em;
+      margin: 0 0 22px;
+      word-break: keep-all;
+    }
+
+    .letter-text {
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: var(--ink-body);
+      margin: 0 0 18px;
+      word-break: keep-all;
+      letter-spacing: -0.01em;
+    }
+
+    .letter-wish {
+      font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      font-weight: 500;
+      color: #b4842f;
+      margin: 24px 0 22px;
+      letter-spacing: 0.01em;
+    }
+
+    .letter-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(199, 154, 68, 0.42), transparent);
+      margin: 0 8px 20px;
+    }
+
+    .letter-date {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .letter-signature {
+      font-family: "Hahmlet", serif;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      letter-spacing: -0.01em;
+    }
+
+    /* Close / Replay button */
+    .close-btn {
+      appearance: none;
+      margin-top: 18px;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 196, 122, 0.42);
+      background: rgba(15, 31, 52, 0.72);
+      color: #f3e6cb;
+      font-family: "Pretendard", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(25, 49, 80, 0.88);
+      border-color: rgba(232, 196, 122, 0.72);
+    }
+
+    .close-btn:active {
+      transform: scale(0.96);
+    }
+
+    .close-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Hidden utility */
+    .is-hidden {
+      display: none !important;
+    }
+
+    .is-fading-out {
+      opacity: 0 !important;
+      transform: scale(0.95) translateY(-10px) !important;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      main.stage {
+        max-width: 440px;
+      }
+      .cover-card {
+        padding: 28px 24px 30px;
+      }
+      .letter-body {
+        padding: 8px 34px 38px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .envelope-wrap {
+        animation: none;
+      }
+      .cover-card, .letter-view, .open-pill, .close-btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- Closed Cover Card -->
+    <section class="cover-card" id="coverView" aria-label="새해 인사 카드 안내">
+      <div class="eyebrow">HAPPY NEW YEAR 2027</div>
+
+      <div class="hero-frame">
+        <img src="sunrise.png" alt="고요한 산과 강 위로 떠오르는 2027년 새해의 황금빛 해돋이">
+      </div>
+
+      <h1 class="cover-title">고객님께 전하는 새해 인사</h1>
+      <p class="cover-sub">
+        올 한 해도 믿고 맡겨 주셔서 감사합니다.<br>
+        마음을 담은 새해 카드를 준비했어요.
+      </p>
+
+      <button type="button" class="open-trigger" id="openBtn" aria-label="봉투를 눌러 새해 카드 열어보기">
+        <div class="envelope-wrap" aria-hidden="true">
+          <!-- Warm crimson & champagne gold sealed New Year envelope -->
+          <svg width="108" height="80" viewBox="0 0 108 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="envBody" x1="54" y1="14" x2="54" y2="76" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#A62B32"/>
+                <stop offset="1" stop-color="#761920"/>
+              </linearGradient>
+              <linearGradient id="envFlap" x1="54" y1="10" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#BA343C"/>
+                <stop offset="1" stop-color="#8A2027"/>
+              </linearGradient>
+              <linearGradient id="goldRibbon" x1="54" y1="0" x2="54" y2="76" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F7DF9D"/>
+                <stop offset="0.5" stop-color="#E2BA64"/>
+                <stop offset="1" stop-color="#B98B38"/>
+              </linearGradient>
+              <radialGradient id="waxSeal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(51 40) rotate(50) scale(16)">
+                <stop stop-color="#FFE9AF"/>
+                <stop offset="0.6" stop-color="#D9AB4E"/>
+                <stop offset="1" stop-color="#9E7124"/>
+              </radialGradient>
+            </defs>
+            <!-- Back card peeking slightly -->
+            <rect x="14" y="6" width="80" height="46" rx="6" fill="#FCF6EA" stroke="#E5C17B" stroke-width="1"/>
+            <!-- Main envelope rectangle -->
+            <rect x="8" y="16" width="92" height="58" rx="9" fill="url(#envBody)" stroke="#D9B160" stroke-width="1.2"/>
+            <!-- Bottom side fold lines -->
+            <path d="M11 71L46 43M97 71L62 43" stroke="rgba(255,226,162,0.22)" stroke-width="1.2"/>
+            <!-- Top flap -->
+            <path d="M10 21C10 18.2386 12.2386 16 15 16H93C95.7614 16 98 18.2386 98 21L58.4 48.2C55.75 50.02 52.25 50.02 49.6 48.2L10 21Z" fill="url(#envFlap)" stroke="#E3BC6C" stroke-width="1.1"/>
+            <!-- Vertical subtle gold ribbon -->
+            <rect x="51" y="16" width="6" height="58" fill="url(#goldRibbon)" opacity="0.26"/>
+            <!-- Gold wax seal -->
+            <circle cx="54" cy="43" r="12.5" fill="url(#waxSeal)" stroke="#FFF0C4" stroke-width="1"/>
+            <circle cx="54" cy="43" r="9" fill="none" stroke="rgba(122,82,18,0.45)" stroke-width="0.9"/>
+            <!-- Sunburst motif inside seal -->
+            <path d="M54 37.5L55.5 41.5L59.5 43L55.5 44.5L54 48.5L52.5 44.5L48.5 43L52.5 41.5L54 37.5Z" fill="#7B4E14" opacity="0.72"/>
+          </svg>
+        </div>
+        <span class="open-pill">카드 열어보기</span>
+        <span class="tap-hint">봉투를 눌러 보세요</span>
+      </button>
+
+      <div class="cover-divider" aria-hidden="true"></div>
+      <div class="cover-sender">다산센터 센터장 송찬석 드림</div>
+    </section>
+
+    <!-- Opened Letter View -->
+    <section class="letter-view" id="letterView" aria-label="새해 감사 카드 내용" aria-hidden="true">
+      <article class="letter-card">
+        <div class="letter-hero">
+          <img src="sunrise.png" alt="2027년 새해 아침의 따뜻한 해돋이 풍경">
+        </div>
+
+        <div class="letter-body">
+          <div class="ornament" aria-hidden="true">
+            <span class="ornament-diamond"></span>
+          </div>
+
+          <h2 class="letter-title">
+            희망찬 2027년 새해가<br>밝았습니다
+          </h2>
+
+          <p class="letter-text">
+            지난 한 해 저를 믿고 맡겨 주셔서<br>
+            진심으로 감사드립니다.
+          </p>
+
+          <p class="letter-text">
+            함께해 주신 소중한 인연 덕분에<br>
+            더욱 따뜻하고 뜻깊은 한 해를 보냈습니다.
+          </p>
+
+          <p class="letter-text">
+            새해에는 소망하시는 모든 일이<br>
+            뜻대로 이루어지시길 바라며,<br>
+            가정에 늘 건강과 웃음이 가득하시길<br>
+            진심으로 기원합니다.
+          </p>
+
+          <p class="letter-text">
+            올해도 변함없이 든든한 동반자로<br>
+            함께하겠습니다.
+          </p>
+
+          <p class="letter-wish">Happy New Year 2027!</p>
+
+          <div class="letter-divider" aria-hidden="true"></div>
+
+          <div class="letter-date">2027년 1월</div>
+          <div class="letter-signature">다산센터 센터장 송찬석 드림</div>
+        </div>
+      </article>
+
+      <button type="button" class="close-btn" id="closeBtn">카드 다시 닫기</button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const coverView = document.getElementById("coverView");
+      const letterView = document.getElementById("letterView");
+      const openBtn = document.getElementById("openBtn");
+      const closeBtn = document.getElementById("closeBtn");
+      const canvas = document.getElementById("sky-canvas");
+      const ctx = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let ambientParticles = [];
+      let burstParticles = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initAmbient() {
+        const count = Math.min(48, Math.max(24, Math.floor((width * height) / 18000)));
+        ambientParticles = [];
+        for (let i = 0; i < count; i++) {
+          ambientParticles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.9 + 0.7,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: Math.random() * 0.28 + 0.1,
+            a: Math.random() * 0.5 + 0.18,
+            twinkle: Math.random() * Math.PI * 2,
+            twinkleSpeed: Math.random() * 0.025 + 0.008
+          });
+        }
+      }
+
+      function spawnBurst() {
+        if (reducedMotion) return;
+        const cx = width * 0.5;
+        const cy = Math.min(height * 0.45, 360);
+        const colors = ["#F9E2A8", "#E8C47A", "#FFF6DE", "#D9A94E", "#E68A7E"];
+        for (let i = 0; i < 42; i++) {
+          const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.25;
+          const speed = Math.random() * 4.2 + 1.8;
+          burstParticles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            r: Math.random() * 3.2 + 1.6,
+            life: 1,
+            decay: Math.random() * 0.015 + 0.012,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function renderFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Ambient drifting golden dust
+        for (let i = 0; i < ambientParticles.length; i++) {
+          const p = ambientParticles[i];
+          if (!reducedMotion) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.twinkle += p.twinkleSpeed;
+            if (p.y > height + 8) {
+              p.y = -8;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -8) p.x = width + 8;
+            if (p.x > width + 8) p.x = -8;
+          }
+          const alpha = p.a * (0.65 + 0.35 * Math.sin(p.twinkle));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(246, 224, 168, " + alpha.toFixed(3) + ")";
+          ctx.fill();
+        }
+
+        // Open-card sparkle burst
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const b = burstParticles[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.06;
+          b.vx *= 0.985;
+          b.life -= b.decay;
+          if (b.life <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, b.life);
+          ctx.fillStyle = b.color;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r * (0.5 + 0.5 * b.life), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (!reducedMotion) {
+          rafId = window.requestAnimationFrame(renderFrame);
+        }
+      }
+
+      resizeCanvas();
+      initAmbient();
+      renderFrame();
+
+      window.addEventListener("resize", function () {
+        resizeCanvas();
+        initAmbient();
+        if (reducedMotion) renderFrame();
+      });
+
+      function openCard() {
+        spawnBurst();
+        coverView.classList.add("is-fading-out");
+        coverView.setAttribute("aria-hidden", "true");
+        window.setTimeout(function () {
+          coverView.classList.add("is-hidden");
+          letterView.classList.add("is-visible");
+          letterView.setAttribute("aria-hidden", "false");
+          // Trigger layout before transition
+          void letterView.offsetWidth;
+          letterView.classList.add("is-open");
+          window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+        }, reducedMotion ? 0 : 280);
+      }
+
+      function closeCard() {
+        letterView.classList.remove("is-open");
+        letterView.setAttribute("aria-hidden", "true");
+        window.setTimeout(function () {
+          letterView.classList.remove("is-visible");
+          coverView.classList.remove("is-hidden");
+          coverView.setAttribute("aria-hidden", "false");
+          void coverView.offsetWidth;
+          coverView.classList.remove("is-fading-out");
+          window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+        }, reducedMotion ? 0 : 260);
+      }
+
+      openBtn.addEventListener("click", openCard);
+      closeBtn.addEventListener("click", closeCard);
+    })();
+  </script>
+</body>
+</html>
